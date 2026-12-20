@@ -34,7 +34,7 @@ Graphic layout designs play an essential role in visual communication. Yet handc
 
 ## Data preprocessing
 [Our ad banner dataset](https://drive.google.com/file/d/1T09t4dX7zQ7J-8KxtJv1RkyjRNdilD1m/view?usp=sharing
-) (14.7GB, 7,672 samples). Part of the source images are filtered from [Pitt Image Ads Dataset](https://people.cs.pitt.edu/~kovashka/ads/readme_images.txt) and the others are crawled from Google image search engine with a variety of retailer brands as keywords. Download our dataset and unzip to `data/` which contains three subdirectories:
+) (14.7GB, 7,672 samples). Part of the source images are filtered from [Pitt Image Ads Dataset](https://people.cs.pitt.edu/~kovashka/ads/readme_images.txt) and the others are crawled from Google image search engine with a variety of retailer brands as keywords. Download and extract our dataset so that `data/ads_banner_collection_manual/` contains three subdirectories:
 - `png_json_gt/` subdirectory contains:
 	- `*.png` files representing well-designed images with foreground elements superimposed on the background.
 	- Corresponding `*.json` files with the same file names as of `*.png`, representing the layout ground truth of foreground elements of each well-designed image. Each `*.json` file contains:
@@ -44,10 +44,12 @@ Graphic layout designs play an essential role in visual communication. Yet handc
 - `1x_inpainted_background_png/` subdirectory correspondingly contains a set of `*_inpainted.png` files representing the background-only images of the well-designed images. The subregions that were superimposed by foreground elements have been inpainted by the [LaMa technique](https://github.com/saic-mdal/lama). These background images should be used for inference or evaluation only, **not for training**.
 - `3x_inpainted_background_png/` subdirectory also correspondingly contains a set of `*_inpainted.png` files representing the background-only images of the well-designed images. There are 2x extra random subregions also inpainted, which aim at avoiding generator being overfitted to inpainted subregions if we inpaint only ground truth layouts. The augmented inpainting subregions serve as false postive which are inpainted but are not ground truth layouts. We use these background images for training.
 
+Extract the dataset under `data/ads_banner_collection_manual/` so that the source path contains `ads_banner_collection_manual`, which the preprocessing script uses to identify the dataset.
+
 To preprocess the dataset that are efficient for training, run
 ```
 python dataset_tool.py \
---source=data/ads_banner_dataset/png_json_gt \
+--source=data/ads_banner_collection_manual/png_json_gt \
 --dest=data/ads_banner_dataset/zip_3x_inpainted \
 --inpaint-aug
 ```
